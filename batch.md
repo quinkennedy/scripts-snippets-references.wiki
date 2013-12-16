@@ -9,7 +9,9 @@ net user administrator password
 net user administrator /active:yes
 runas /user:administrator /savecred "whoami"
 ```
-This needs to be run as administrator, I used the following for that
+Then you can call programs as administrator as follows: `runas /user:administrator /savecred "[COMMAND]"`
+
+The initial 3 lines need to be run as administrator, I used the next script for that...
 
 ####launch something with administrator UAC prompt:
 ```
