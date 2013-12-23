@@ -26,3 +26,9 @@ I think there is a way to do this without `nc`, but I can't find it right now
 
 ####kill process by name without pkill/killall:
 `ps -ef | grep [name] | grep -v grep | awk '{print $2}' | xargs kill -9`
+
+####string reference:
+http://tldp.org/LDP/abs/html/string-manipulation.html
+
+####array reference:
+http://www.thegeekstuff.com/2010/06/bash-array-tutorial/
