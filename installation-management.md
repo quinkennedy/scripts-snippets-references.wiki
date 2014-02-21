@@ -1,0 +1,1 @@
+[Here](https://github.com/adenine/Interactive-Installation-Bootstrap/wiki) is an immensely helpful wiki for bootstrapping OSX computers. It is mostly targeted to OSX 10.7.5.
