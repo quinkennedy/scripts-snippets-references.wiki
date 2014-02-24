@@ -27,6 +27,11 @@ I think there is a way to do this without `nc`, but I can't find it right now
 ####kill process by name without pkill/killall:
 `ps -ef | grep [name] | grep -v grep | awk '{print $2}' | xargs kill -9`
 
+####see last shutdown/reboot
+`who -b`
+`last reboot | head -1`
+`last shutdown | head -1`
+
 ####string reference:
 http://tldp.org/LDP/abs/html/string-manipulation.html
 
