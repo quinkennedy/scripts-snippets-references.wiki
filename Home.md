@@ -6,3 +6,5 @@ This is a wiki designed as a repository of quick look-up programming language in
     - Helpful short tips about (hopefully) whatever language you are curious about.
 * [installation management](installation-management)
     - Discussions about techniques and links to references for deployment and management of any scale of installation.
+* [vagrant setup](vagrant-setup)
+    - Bite-sized instructions for setting up and configuring a Vagrant box
