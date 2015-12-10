@@ -1,0 +1,22 @@
+after installing Vagrant, use `vagrant init [box]` to create a Vagrant file in the current directory. I commonly start with my [box] as `ubuntu/trusty64` and just use a shell provisioning script to get everything set up. Other boxes can be found at [hashicorp](https://atlas.hashicorp.com/boxes/search). Of course you can use other provisioners, or you can [create a custom box](vagrant_custom_box) that will have everything installed by default.
+
+after running `vagrant init ubuntu/trusty64`, you should edit the `Vagrantfile` to configure the guest OS:
+
+* if you are running any web services on the guest, you want to have them accessible via `localhost` from the host OS:
+  - `config.vm.network "forwarded_port", guest: 8080, host: 8080, auto_correct: true`
+* in order to use the shell provisioner:
+  - `config.vm.provision :shell, path: "vagrant-provision-dev.sh"`
+* if you want to have more files/directories accessible to the guest OS (in this case, git files):
+  - 
+  ```
+config.vm.provision "file", source: "~/.gitconfig", destination: ".gitconfig"
+config.vm.provision "file", source: "~/.ssh/id_rsa", destination: ".ssh/github_id_rsa"
+```
+* to give the guest OS a custom hostname:
+  - `config.vm.hostname = "myBox"`
+* to give the guest OS a custom name identifiable by Vagrant on the host OS:
+  - 
+  ```
+config.vm.define "projectX" do |t|
+end
+```
