@@ -24,3 +24,13 @@ config.vm.provision "file", source: "~/.ssh/id_rsa", destination: ".ssh/github_i
 config.vm.define "projectX" do |t|
 end
 ```
+
+##Sample Vagrantfile
+```
+Vagrant.configure(2) do |config|
+  config.vm.box = "ubuntu/trusty64"
+  config.vm.network "forwarded_port", guest: 8080, host: 8080, auto_correct: true
+  config.vm.network "forwarded_port", guest: 8888, host: 8888, auto_correct: true
+  config.vm.provision :shell, path: "vagrant-provision-dev.sh"
+end
+```
