@@ -1,7 +1,7 @@
 This is meant to be a collection of (almost) one-liners for installing various packages or programs. This is primarily aimed at Ubuntu.
 
 * [Nodejs](https://nodejs.org/en/) - I like to use NVM for managing node, especially for Vagrant or Installation machines (because of the easy install process)
-  -
+  - 
   ```
 # install NVM
 curl https://raw.githubusercontent.com/creationix/nvm/master/install.sh | sh
@@ -22,8 +22,14 @@ nvm alias default 5.1.0
   - `sudo apt-get install -y python-pip`
 * AWS CLI
   - `sudo pip install awscli`
+  - and then in vagrant we want to authenticate once and use that in subsequent VMs
+  ```
+mkdir /home/vagrant/.aws
+cp /vagrant/watchdog/aws_config /home/vagrant/.aws/config
+cp /vagrant/watchdog/aws_credentials /home/vagrant/.aws/credentials
+```
 * Install MongoDB (adapted from [official documentation](https://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/))
-  -
+  - 
   ```
 # import key
 sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10
