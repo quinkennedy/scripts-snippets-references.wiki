@@ -32,6 +32,9 @@ I think there is a way to do this without `nc`, but I can't find it right now
 `last reboot | head -1`
 `last shutdown | head -1`
 
+#### write last command to file
+`fc -ln -1 >> cmd.sh`
+
 ####string reference:
 http://tldp.org/LDP/abs/html/string-manipulation.html
 
