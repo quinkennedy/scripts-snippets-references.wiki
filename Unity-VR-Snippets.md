@@ -6,12 +6,13 @@ bool usingXR = XRSettings.isDeviceActive;
 string typeofXR = XRSettings.loadedDeviceName;
 string whichXR = XRDevice.model;
 ```
-`XRSettings.loadedDeviceName` can be:
+
+`XRSettings.loadedDeviceName` and `XRDevice.model` can be:
 * WindowsMR
+* OpenVR
+  - Vive MV
 * cardboard
 * daydream
-
-`XRDevice.model` can be:
 
 re: cardboard/daydream:
 > VRSettings.loadedDeviceName returns whether the application is running in daydream mode or cardboard mode. This has nothing to do with the headset that is paired. 
