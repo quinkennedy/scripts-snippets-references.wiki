@@ -1,0 +1,1 @@
+filename-safe timestamp: `DateTime.Now.ToString("yyyyMMddHHmmss")`
