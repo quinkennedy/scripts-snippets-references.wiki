@@ -54,4 +54,36 @@ public static string GetJson()
         }
         return null;
 }
+
+public static ConfigData LoadData(InjectContext ctx)
+    {
+        ConfigData data;
+        string json = GetJson();
+
+        if (!string.IsNullOrEmpty(json))
+        {
+            try
+            {
+                data = JsonUtility.FromJson<ConfigData>(json);
+                if (data == null)
+                {
+                    Debug.LogWarning("[ConfigData.LoadData] " +
+                        "config file was empty");
+                    data = new ConfigData();
+                }
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError(
+                    "[ConfigData.LoadData] couldn't parse data: " + e);
+                data = new ConfigData();
+            }
+        }
+        else
+        {
+            data = new ConfigData();
+        }
+
+        return data;
+}
 ```
