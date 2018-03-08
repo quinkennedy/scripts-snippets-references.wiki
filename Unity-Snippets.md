@@ -86,4 +86,19 @@ public static ConfigData LoadData(InjectContext ctx)
 
         return data;
 }
+
+public void Save()
+    {
+        string filename = "config_out.json";
+        string fullPath = Path.Combine(GetUserAccessibleDirectory(), filename);
+        Debug.Log("saving to " + fullPath);
+        string json = JsonUtility.ToJson(this, true);
+        try
+        {
+            File.WriteAllText(fullPath, json);
+        } catch(System.Exception e)
+        {
+            Debug.LogError("[ConfigData.Save] couldn't save data: " + e);
+        }
+}
 ```
