@@ -26,3 +26,32 @@ public static string GetUserAccessibleDirectory()
     return Directory.GetParent(Application.dataPath).FullName;
 }
 ```
+
+and then to parse the data:
+
+```
+public static string GetJson()
+    {
+        string filename = "config.json";
+        string fullPath = Path.Combine(GetUserAccessibleDirectory(), filename);
+        Debug.Log("[ConfigData.GetJson] looking for " + fullPath);
+
+        if (File.Exists(fullPath))
+        {
+            try
+            {
+                return File.ReadAllText(fullPath);
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError(
+                    "[ConfigData.GetJson] couldn't load data: " + e);
+            }
+        } else
+        {
+            Debug.LogWarning("[ConfigData.GetJson] didn't find config at " 
+                + fullPath);
+        }
+        return null;
+}
+```
