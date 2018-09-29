@@ -1,6 +1,14 @@
-Most of this comes from the great walkthrough at https://www.inventables.com/projects/how-to-mill-a-through-hole-pcb#step-2
+Most of this comes from the great walkthrough at https://www.inventables.com/projects/how-to-mill-a-through-hole-pcb
 
 I will make my own notes as I proceed since I have managed to forget everything twice already.
+
+1. [Gather up your tools and software (export from KiCad)](step-1)
+2. [Loading the GERBER file into FLATCAM](step-2)
+3. [Setting up the first layer.](step-3)
+4. [Creating the mill paths](step-4)
+5. [Saving the isolation trace Gcode.](step-5)
+6. [Working with Excellon layer for drilling our holes.](step-6)
+7. [Board cutout. (custom edition)](step-7)
 
 ## Step 1
 
