@@ -9,6 +9,8 @@ I will make my own notes as I proceed since I have managed to forget everything 
 5. [Saving the isolation trace Gcode.](#step-5)
 6. [Working with Excellon layer for drilling our holes.](#step-6)
 7. [Board cutout. (custom edition)](#step-7)
+8. [Cutting Board](#step-8)
+9. [Assembly](#step-9)
 
 ## Step 1
 
@@ -130,3 +132,20 @@ I will make my own notes as I proceed since I have managed to forget everything 
 * in the _Project_ tab select the _Edge.Cuts.gbr_iso_cnc_ file and go to _Selected_ tab
 * click _Export G-Code_
 * save in _gcode\\_ as _edge_cuts_
+
+## Step 8
+
+I am using an X-Carve controlled by a RaspberryPi 3. I have landed on using [bCNC](https://github.com/vlachoudis/bCNC) because it is easy to run on the RaspberryPi and supports autolevelling which will correct for the tiniest warping of the PCB.
+
+* On the RaspberryPi, bCNC just needs to be downloaded or cloned, and you can run the shell script straight away. It will open up a GUI, so you'll need to be logged into a Desktop environment.
+* Open each file, you may need to change the file filter to "All files" because I think Flatcam saves without file extensions by default.
+* Move the tool to the appropriate x/y coordinate and close to the PCB. Then I'll use the "zero X/Y" button.
+* In the Probe screen, select the Autolevel functionality and then set up to probe a bunch of points on the PCB.
+* Go into simple probe mode and probe for z0. Once your at z0, click "zero XYZ" and also "use as zero reference" for the autolevel data.
+* now run the file!
+* Every time you change the bit, re-probe and re-set XYZ zero as well as resetting the autolevel zero. You do not need to re-run the autoleveler though.
+
+## Step 9
+
+I have decided to use [InteractiveHtmlBom](https://github.com/openscopeproject/InteractiveHtmlBom). You just need to clone it somewhere, make sure you are using KiCad 5+, and the set up a symlink:
+`cmd /c mklink /D "C:\Program Files\KiCad\share\kicad\scripting\plugins\InteractiveHtmlBom" C:\Users\quink\Documents\me\InteractiveHtmlBom`
