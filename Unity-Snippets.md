@@ -2,7 +2,7 @@
 private string GetReadOnlyDirectory()
 {
     string subdir = "Data";
-    string fullDir = Path.Combine(Application.streamingAssetsPath, subdir);
+    string fullDir = System.IO.Path.Combine(Application.streamingAssetsPath, subdir);
     return fullDir;
 }
 ```
